@@ -1,3 +1,4 @@
+import GoalItem from "@/components/goalItem";
 import { useState } from "react";
 import {
   Button,
@@ -7,7 +8,6 @@ import {
   TextInput,
   View,
 } from "react-native";
-
 export default function Index() {
   const [text, setText] = useState("");
   const [goals, setGoals] = useState([]);
@@ -47,12 +47,9 @@ export default function Index() {
       <View style={styles.goalsContainer}>
         <Text style={styles.listContainerHeader}>List of Goals...</Text>
         <FlatList
+          alwaysBounceVertical={true}
           data={goals}
-          renderItem={({ item }) => (
-            <View style={styles.listContainer}>
-              <Text style={styles.listText}>{item.text}</Text>
-            </View>
-          )}
+          renderItem={({ item }) => <GoalItem />}
           keyExtractor={(item) => item.id}
         />
       </View>
