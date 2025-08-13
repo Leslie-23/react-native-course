@@ -1,63 +1,53 @@
-import GoalItem from "@/components/goalItem";
 import { useState } from "react";
-import {
-  Button,
-  FlatList,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-export default function Index() {
-  const [text, setText] = useState("");
-  const [goals, setGoals] = useState([]);
+import { Button, FlatList, StyleSheet, TextInput, View } from "react-native";
 
-  function goalInputHandler(e) {
-    setText(e);
+import { SafeAreaView } from "react-native-safe-area-context";
+import GoalItem from "../components/goalItem";
+
+export default function App() {
+  const [enteredGoalText, setEnteredGoalText] = useState("");
+  const [courseGoals, setCourseGoals] = useState([]);
+
+  function goalInputHandler(enteredText) {
+    setEnteredGoalText(enteredText);
   }
 
   function addGoalHandler() {
-    const trimmed = text.trim();
-    if (trimmed.length === 0) {
-      alert("Goal cannot be empty");
-      return;
-    } // don't add empty goals
-
-    // FUNCTIONAL state update + append (immutably)
-    setGoals((currentGoals) => [
-      ...currentGoals,
-      { id: Date.now().toString(), text: trimmed },
+    setCourseGoals((currentCourseGoals) => [
+      ...currentCourseGoals,
+      { text: enteredGoalText, id: Math.random().toString() },
     ]);
-
-    setText(""); // clear input after adding
+    setEnteredGoalText("");
   }
 
   return (
-    <View style={styles.appContainer}>
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.textInput}
-          placeholder="Enter text here"
-          onChangeText={goalInputHandler}
-          value={text}
-        />
-        <Button title="Add Goal" onPress={addGoalHandler} />
+    <SafeAreaView style={{ flex: 1 }}>
+      <View style={styles.appContainer}>
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Your course goal!"
+            onChangeText={goalInputHandler}
+          />
+          <Button title="Add Goal" onPress={addGoalHandler} />
+        </View>
+        <View style={styles.goalsContainer}>
+          <FlatList
+            data={courseGoals}
+            renderItem={(itemData) => {
+              return <GoalItem text={itemData.item.text} />;
+            }}
+            keyExtractor={(item, index) => {
+              return item.id;
+            }}
+            alwaysBounceVertical={false}
+          />
+        </View>
       </View>
-
-      <View style={styles.goalsContainer}>
-        <Text style={styles.listContainerHeader}>List of Goals...</Text>
-        <FlatList
-          alwaysBounceVertical={true}
-          data={goals}
-          renderItem={({ item }) => <GoalItem />}
-          keyExtractor={(item) => item.id}
-        />
-      </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
-// your styles unchanged (you can keep the same styles block you already have)
 const styles = StyleSheet.create({
   appContainer: {
     flex: 1,
@@ -68,35 +58,19 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-between",
-    height: 60,
     alignItems: "center",
     marginBottom: 24,
-    borderBottomColor: "green",
     borderBottomWidth: 1,
+    borderBottomColor: "#cccccc",
   },
   textInput: {
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: "#cccccc",
     width: "70%",
     marginRight: 8,
     padding: 8,
   },
   goalsContainer: {
-    flex: 4,
-  },
-  listContainer: {
-    padding: 12,
-    marginVertical: 6,
-    backgroundColor: "#000",
-    borderRadius: 8,
-  },
-  listText: {
-    fontWeight: "bold",
-    fontSize: 18,
-    color: "white",
-  },
-  listContainerHeader: {
-    fontWeight: "bold",
-    fontSize: 36,
+    flex: 5,
   },
 });

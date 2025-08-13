@@ -1,36 +1,23 @@
-import React, { Component } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-export class goalItem extends Component {
-  render() {
-    return (
-      <View>
-        <Text>
-          <View style={styles.listContainer}>
-            <Text style={styles.listText}>{item.text}</Text>
-          </View>
-        </Text>
-      </View>
-    );
-  }
+function GoalItem(props) {
+  return (
+    <View style={styles.goalItem}>
+      <Text style={styles.goalText}>{props.text}</Text>
+    </View>
+  );
 }
 
+export default GoalItem;
+
 const styles = StyleSheet.create({
-  listContainer: {
-    padding: 12,
-    marginVertical: 6,
-    backgroundColor: "#000",
-    borderRadius: 8,
+  goalItem: {
+    margin: 8,
+    padding: 8,
+    borderRadius: 6,
+    backgroundColor: "#5e0acc",
   },
-  listText: {
-    fontWeight: "bold",
-    fontSize: 18,
+  goalText: {
     color: "white",
   },
-  listContainerHeader: {
-    fontWeight: "bold",
-    fontSize: 36,
-  },
 });
-
-export default goalItem;
